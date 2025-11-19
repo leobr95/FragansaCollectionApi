@@ -1,0 +1,403 @@
+{
+  "info": {
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "name": "Fragansa Movies - Auth & Debts API",
+    "description": "Colección Postman para probar Auth API y Movies/Debts API de Fragansa Movies.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "auth_base_url",
+      "value": "https://auth-api-latest.onrender.com"
+    },
+    {
+      "key": "debts_base_url",
+      "value": "https://debts-api-latest.onrender.com"
+    },
+    {
+      "key": "bearer_token",
+      "value": ""
+    },
+    {
+      "key": "user_id",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "debt_id",
+      "value": "1"
+    },
+    {
+      "key": "movie_id",
+      "value": "1"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearer_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth API",
+      "item": [
+        {
+          "name": "Auth - Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo.user@example.com\",\n  \"password\": \"DemoP@ssw0rd1!\",\n  \"fullName\": \"Demo User\"\n}"
+            },
+            "url": {
+              "raw": "{{auth_base_url}}/api/Auth/register",
+              "host": [
+                "{{auth_base_url}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Auth - Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo.user@example.com\",\n  \"password\": \"DemoP@ssw0rd1!\"\n}"
+            },
+            "url": {
+              "raw": "{{auth_base_url}}/api/Auth/login",
+              "host": [
+                "{{auth_base_url}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "login"
+              ]
+            },
+            "description": "Al hacer login obtienes accessToken y user. Copia el accessToken a la variable de entorno bearer_token para usar el resto de requests protegidos."
+          },
+          "response": []
+        },
+        {
+          "name": "Auth - Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{auth_base_url}}/api/Auth/me",
+              "host": [
+                "{{auth_base_url}}"
+              ],
+              "path": [
+                "api",
+                "Auth",
+                "me"
+              ]
+            },
+            "description": "Devuelve el usuario autenticado usando el Bearer token configurado en la colección."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Movies & Catalogs API (Debts API)",
+      "item": [
+        {
+          "name": "Countries",
+          "item": [
+            {
+              "name": "Countries - List",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Countries",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Countries"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Countries - Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"United States\"\n}"
+                },
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Countries",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Countries"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Genres",
+          "item": [
+            {
+              "name": "Genres - List",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Genres",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Genres"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Genres - Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Action\"\n}"
+                },
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Genres",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Genres"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Actors",
+          "item": [
+            {
+              "name": "Actors - List",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Actors",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Actors"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actors - Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Keanu\",\n  \"lastName\": \"Reeves\",\n  \"countryId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Actors",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Actors"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Directors",
+          "item": [
+            {
+              "name": "Directors - List",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Directors",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Directors"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Directors - Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Christopher\",\n  \"lastName\": \"Nolan\",\n  \"countryId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Directors",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Directors"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Movies",
+          "item": [
+            {
+              "name": "Movies - List",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Movies",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Movies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Movies - Create",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"The Matrix\",\n  \"review\": \"A classic sci-fi action movie.\",\n  \"genreId\": 1,\n  \"countryId\": 1,\n  \"directorId\": 1,\n  \"actorIds\": [1],\n  \"coverImageUrl\": \"https://image.tmdb.org/t/p/w500/8uO0gUM8aNqYLs1OsTBQiXu0fEv.jpg\",\n  \"trailerCode\": \"m8e-FF8MsqU\"\n}"
+                },
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Movies",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Movies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Movies - Get by id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{debts_base_url}}/api/Movies/{{movie_id}}",
+                  "host": [
+                    "{{debts_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Movies",
+                    "{{movie_id}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+   
+  ]
+}
